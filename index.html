@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docking Molecular Moderno en la Nube | Preinscripción</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-deep: #0F2F36;
+      --teal-mid: #0D5C5C;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ECFDF5;
+      --bg-page: #F4F8F8;
+      --surface: #FFFFFF;
+      --text-main: #0F2F36;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --border-focus: #10B981;
+      --shadow-sm: 0 4px 12px rgba(15, 47, 54, 0.06);
+      --shadow-md: 0 12px 32px rgba(15, 47, 54, 0.10);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      line-height: 1.25;
+    }
+
+    /* Topbar & Language Toggle */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 47, 54, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.75);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-mid) 100%);
+      color: #FFFFFF;
+      padding: 4rem 1.25rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #A7F3D0;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: #E2E8F0;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: -2.5rem auto 4rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Instructor Tools Section */
+    .tools-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(15, 47, 54, 0.06);
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .tool-item:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      background: #FFFFFF;
+    }
+
+    .tool-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tool-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .ext-icon {
+      color: var(--emerald-dark);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 2.25rem;
+      border: 1px solid rgba(15, 47, 54, 0.06);
+    }
+
+    .form-section {
+      margin-bottom: 2.25rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .form-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0;
+    }
+
+    .form-section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.15rem;
+      color: var(--teal-deep);
+      margin-bottom: 1.25rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .form-card, .tools-card {
+        padding: 1.5rem;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+    }
+
+    .req {
+      color: #DC2626;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    /* Plan Radio Cards */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    .plan-option {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+
+    .plan-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .plan-box {
+      height: 100%;
+      padding: 1.15rem;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .plan-option input[type="radio"]:checked + .plan-box {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.15);
+    }
+
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--teal-deep);
+    }
+
+    .plan-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .plan-option input[type="radio"]:checked + .plan-box .plan-check {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      box-shadow: inset 0 0 0 3px #FFFFFF;
+    }
+
+    .plan-price {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--teal-mid);
+      line-height: 1.45;
+    }
+
+    /* Submit & Status */
+    .submit-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .error-banner {
+      display: none;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Confirmation Screen */
+    .confirmation-box {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .confirm-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .confirmation-box h2 {
+      color: var(--teal-deep);
+      margin-bottom: 0.75rem;
+      font-size: 1.6rem;
+    }
+
+    .confirmation-box p {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--teal-deep);
+      border: 1px solid #CBD5E1;
+    }
+
+    .btn-secondary:hover {
+      background: #E2E8F0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--teal-mid);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-i18n="brandTitle">Docking Molecular en la Nube</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" id="btn-es" onclick="setLanguage('es')">ES</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge" data-i18n="heroBadge">
+        Inicio: Mediados de enero 2027 • Cupo mínimo: 10 estudiantes
+      </div>
+      <h1 data-i18n="heroTitle">
+        Docking Molecular Moderno en la Nube: De lo Clásico a la IA (Google Colab)
+      </h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        7 clases grabadas (30 min c/u) + Notebooks bilingües (ES/EN) + Plantillas de publicación.
+      </p>
+      <div class="hero-actions">
+        <a href="#preinscripcion" class="btn btn-primary" data-i18n="heroCtaForm">
+          Ir al formulario de preinscripción ↓
+        </a>
+        <a href="mailto:sbolivaravila16@gmail.com?subject=Consulta%20Curso%20Docking%20Molecular" class="btn btn-outline-light" data-i18n="heroCtaMail">
+          Contacto rápido por correo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Instructor Tools -->
+    <section class="tools-card" aria-labelledby="tools-heading">
+      <div class="section-header">
+        <h2 id="tools-heading" data-i18n="toolsTitle">Herramientas del Instructor / Conoce mi trabajo</h2>
+        <p data-i18n="toolsSubtitle">Explora mis repositorios abiertos en GitHub para conocer el enfoque práctico y reproducible del curso.</p>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-item" href="https://github.com/Sbolivar16" target="_blank" rel="noopener noreferrer">
+          <div class="tool-title">
+            <span>GitHub General</span>
+            <span class="ext-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="tool-desc" data-i18n="toolGithubDesc">Perfil principal con proyectos de bioinformática y química computacional.</p>
+        </a>
+        <a class="tool-item" href="https://github.com/Sbolivar16/ProtNexus-AI" target="_blank" rel="noopener noreferrer">
+          <div class="tool-title">
+            <span>ProtNexus-AI</span>
+            <span class="ext-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="tool-desc" data-i18n="toolProtnexusDesc">Preparación y análisis automatizado de blancos proteicos.</p>
+        </a>
+        <a class="tool-item" href="https://github.com/Sbolivar16/Docking-Suite-Multimotor-Colab" target="_blank" rel="noopener noreferrer">
+          <div class="tool-title">
+            <span>Docking-Suite-Multimotor-Colab</span>
+            <span class="ext-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="tool-desc" data-i18n="toolSuiteDesc">Flujo de docking multimotor listo para ejecutar en Google Colab.</p>
+        </a>
+        <a class="tool-item" href="https://github.com/Sbolivar16/BindView-Batch-Colab" target="_blank" rel="noopener noreferrer">
+          <div class="tool-title">
+            <span>BindView-Batch-Colab</span>
+            <span class="ext-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="tool-desc" data-i18n="toolBindviewDesc">Análisis de interacciones proteína-ligando por lotes.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Registration Form Card -->
+    <section class="form-card" id="preinscripcion" aria-labelledby="form-heading">
+      <div id="form-wrapper">
+        <div class="section-header">
+          <h2 id="form-heading" data-i18n="formTitle">Formulario de Preinscripción</h2>
+          <p data-i18n="formSubtitle">Completa tus datos para reservar tu cupo. No se realizará ningún cobro hasta confirmar el grupo mínimo.</p>
+        </div>
+
+        <form id="registration-form">
+          <!-- 1. Personal Data -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span class="step-num">1</span>
+              <span data-i18n="sec1Title">Datos personales</span>
+            </h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fullName"><span data-i18n="lblFullName">Nombre completo</span><span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Ej. Ana María Gómez" data-i18n-placeholder="phFullName" />
+              </div>
+              <div class="field">
+                <label for="email"><span data-i18n="lblEmail">Correo electrónico</span><span class="req">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="nombre@correo.com" data-i18n-placeholder="phEmail" />
+              </div>
+              <div class="field">
+                <label for="whatsapp" data-i18n="lblWhatsapp">WhatsApp / Telegram (con indicativo de país, opcional)</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="+57 300 123 4567" data-i18n-placeholder="phWhatsapp" />
+              </div>
+              <div class="field">
+                <label for="location" data-i18n="lblLocation">País y ciudad</label>
+                <input type="text" id="location" name="location" placeholder="Ej. Colombia, Bogotá" data-i18n-placeholder="phLocation" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Academic Profile -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span class="step-num">2</span>
+              <span data-i18n="sec2Title">Perfil y necesidades académicas</span>
+            </h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="institution" data-i18n="lblInstitution">Institución / Universidad / Empresa (opcional)</label>
+                <input type="text" id="institution" name="institution" placeholder="Ej. Universidad Nacional" data-i18n-placeholder="phInstitution" />
+              </div>
+              <div class="field">
+                <label for="academicLevel" data-i18n="lblAcademicLevel">Nivel académico actual</label>
+                <select id="academicLevel" name="academicLevel">
+                  <option value="Pregrado" data-i18n="optLevel1">Estudiante de pregrado</option>
+                  <option value="Maestria" data-i18n="optLevel2">Estudiante de maestría</option>
+                  <option value="Doctorado" data-i18n="optLevel3">Estudiante de doctorado</option>
+                  <option value="Investigador/Docente" data-i18n="optLevel4">Investigador / Docente</option>
+                  <option value="Industria" data-i18n="optLevel5">Profesional de la industria</option>
+                  <option value="Autodidacta/Otro" data-i18n="optLevel6">Autodidacta / Otro</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="experience" data-i18n="lblExperience">Experiencia previa en docking molecular</label>
+                <select id="experience" name="experience">
+                  <option value="Ninguna / Principiante" data-i18n="optExp1">Ninguna / Principiante</option>
+                  <option value="Basica (AutoDock Vina u otro)" data-i18n="optExp2">Básica (AutoDock Vina u otro)</option>
+                  <option value="Intermedia" data-i18n="optExp3">Intermedia</option>
+                  <option value="Avanzada" data-i18n="optExp4">Avanzada</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="needs" data-i18n="lblNeeds">¿Qué sistema o necesidad específica te interesa?</label>
+                <textarea id="needs" name="needs" placeholder="Ej. Estoy trabajando con una enzima para mi tesis, quiero aprender GNINA/Uni-Dock en GPU, proteína-proteína, etc." data-i18n-placeholder="phNeeds"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Course Preferences -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span class="step-num">3</span>
+              <span data-i18n="sec3Title">Preferencias del curso</span>
+            </h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="materialLang" data-i18n="lblMaterialLang">Idioma preferido para el material</label>
+                <select id="materialLang" name="materialLang">
+                  <option value="Español" data-i18n="optMatEs">Español</option>
+                  <option value="Inglés" data-i18n="optMatEn">Inglés</option>
+                  <option value="Ambos (ES + EN)" selected data-i18n="optMatBoth">Ambos (ES + EN)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="paymentMethod" data-i18n="lblPayment">Método de pago preferido</label>
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="Nequi / Daviplata / PSE (Colombia)" data-i18n="optPay1">Nequi / Daviplata / PSE (Colombia)</option>
+                  <option value="PayPal" data-i18n="optPay2">PayPal</option>
+                  <option value="Otro / Por confirmar" data-i18n="optPay3">Otro / Por confirmar</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label data-i18n="lblPlan">Plan de interés <span class="req">*</span></label>
+                <div class="plans-grid">
+                  <label class="plan-option">
+                    <input type="radio" name="plan" value="Plan Básico (Autoguiado)" required />
+                    <div class="plan-box">
+                      <div class="plan-header">
+                        <span class="plan-name" data-i18n="plan1Name">Plan Básico (Autoguiado)</span>
+                        <span class="plan-check" aria-hidden="true"></span>
+                      </div>
+                      <div class="plan-price">$65.000 COP / $16–$19 USD (LatAm)<br>$25–$29 USD (Int.)</div>
+                    </div>
+                  </label>
+
+                  <label class="plan-option">
+                    <input type="radio" name="plan" value="Plan Pro / Investigador (Bilingüe + Plantillas 300 DPI)" checked required />
+                    <div class="plan-box">
+                      <div class="plan-header">
+                        <span class="plan-name" data-i18n="plan2Name">Plan Pro / Investigador (Bilingüe + Plantillas 300 DPI)</span>
+                        <span class="plan-check" aria-hidden="true"></span>
+                      </div>
+                      <div class="plan-price">$95.000 COP / $24–$28 USD (LatAm)<br>$39–$45 USD (Int.)</div>
+                    </div>
+                  </label>
+
+                  <label class="plan-option">
+                    <input type="radio" name="plan" value="Plan Premium (+ 1 h de asesoría 1 a 1)" required />
+                    <div class="plan-box">
+                      <div class="plan-header">
+                        <span class="plan-name" data-i18n="plan3Name">Plan Premium (+ 1 h de asesoría 1 a 1)</span>
+                        <span class="plan-check" aria-hidden="true"></span>
+                      </div>
+                      <div class="plan-price">$165.000 COP / $42–$49 USD (LatAm)<br>$65–$75 USD (Int.)</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Source -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span class="step-num">4</span>
+              <span data-i18n="sec4Title">Origen (opcional)</span>
+            </h3>
+            <div class="field">
+              <label for="source" data-i18n="lblSource">¿Cómo te enteraste del curso?</label>
+              <select id="source" name="source">
+                <option value="" data-i18n="optSrc0">Selecciona una opción...</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Recomendación" data-i18n="optSrc4">Recomendación</option>
+                <option value="GitHub">GitHub</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="error-banner" class="error-banner" role="alert"></div>
+
+          <div class="submit-row">
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-submit" data-i18n="btnSubmit">
+              Enviar preinscripción
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation Screen -->
+      <div id="confirmation-box" class="confirmation-box" aria-live="polite">
+        <div class="confirm-icon" aria-hidden="true">✓</div>
+        <h2 data-i18n="confirmTitle">¡Preinscripción recibida con éxito!</h2>
+        <p data-i18n="confirmText">
+          Hemos registrado tus datos correctamente. Te notificaremos a tu correo electrónico en cuanto se complete el cupo mínimo de 10 estudiantes para el inicio a mediados de enero de 2027.
+        </p>
+        <div class="confirm-actions">
+          <a href="mailto:sbolivaravila16@gmail.com?subject=Preinscripci%C3%B3n%20Curso%20Docking%20Molecular" class="btn btn-primary" data-i18n="confirmMailBtn">
+            Escribir directamente por correo
+          </a>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()" data-i18n="confirmAnotherBtn">
+            Registrar otra persona
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <span data-i18n="footerText">¿Dudas o consultas académicas? Escribe a</span>
+      <a href="mailto:sbolivaravila16@gmail.com">sbolivaravila16@gmail.com</a>
+    </p>
+  </footer>
+
+  <script>
+    // Reemplaza esta URL con la URL de tu Web App publicada en Google Apps Script
+    const GOOGLE_SCRIPT_URL = "AQUI_PEGA_TU_URL_DE_APPS_SCRIPT";
+
+    const translations = {
+      es: {
+        brandTitle: "Docking Molecular en la Nube",
+        heroBadge: "Inicio: Mediados de enero 2027 • Cupo mínimo: 10 estudiantes",
+        heroTitle: "Docking Molecular Moderno en la Nube: De lo Clásico a la IA (Google Colab)",
+        heroSubtitle: "7 clases grabadas (30 min c/u) + Notebooks bilingües (ES/EN) + Plantillas de publicación.",
+        heroCtaForm: "Ir al formulario de preinscripción ↓",
+        heroCtaMail: "Contacto rápido por correo",
+        toolsTitle: "Herramientas del Instructor / Conoce mi trabajo",
+        toolsSubtitle: "Explora mis repositorios abiertos en GitHub para conocer el enfoque práctico y reproducible del curso.",
+        toolGithubDesc: "Perfil principal con proyectos de bioinformática y química computacional.",
+        toolProtnexusDesc: "Preparación y análisis automatizado de blancos proteicos.",
+        toolSuiteDesc: "Flujo de docking multimotor listo para ejecutar en Google Colab.",
+        toolBindviewDesc: "Análisis de interacciones proteína-ligando por lotes.",
+        formTitle: "Formulario de Preinscripción",
+        formSubtitle: "Completa tus datos para reservar tu cupo. No se realizará ningún cobro hasta confirmar el grupo mínimo.",
+        sec1Title: "Datos personales",
+        lblFullName: "Nombre completo",
+        phFullName: "Ej. Ana María Gómez",
+        lblEmail: "Correo electrónico",
+        phEmail: "nombre@correo.com",
+        lblWhatsapp: "WhatsApp / Telegram (con indicativo de país, opcional)",
+        phWhatsapp: "+57 300 123 4567",
+        lblLocation: "País y ciudad",
+        phLocation: "Ej. Colombia, Bogotá",
+        sec2Title: "Perfil y necesidades académicas",
+        lblInstitution: "Institución / Universidad / Empresa (opcional)",
+        phInstitution: "Ej. Universidad Nacional",
+        lblAcademicLevel: "Nivel académico actual",
+        optLevel1: "Estudiante de pregrado",
+        optLevel2: "Estudiante de maestría",
+        optLevel3: "Estudiante de doctorado",
+        optLevel4: "Investigador / Docente",
+        optLevel5: "Profesional de la industria",
+        optLevel6: "Autodidacta / Otro",
+        lblExperience: "Experiencia previa en docking molecular",
+        optExp1: "Ninguna / Principiante",
+        optExp2: "Básica (AutoDock Vina u otro)",
+        optExp3: "Intermedia",
+        optExp4: "Avanzada",
+        lblNeeds: "¿Qué sistema o necesidad específica te interesa?",
+        phNeeds: "Ej. Estoy trabajando con una enzima para mi tesis, quiero aprender GNINA/Uni-Dock en GPU, proteína-proteína, etc.",
+        sec3Title: "Preferencias del curso",
+        lblMaterialLang: "Idioma preferido para el material",
+        optMatEs: "Español",
+        optMatEn: "Inglés",
+        optMatBoth: "Ambos (ES + EN)",
+        lblPayment: "Método de pago preferido",
+        optPay1: "Nequi / Daviplata / PSE (Colombia)",
+        optPay2: "PayPal",
+        optPay3: "Otro / Por confirmar",
+        lblPlan: "Plan de interés",
+        plan1Name: "Plan Básico (Autoguiado)",
+        plan2Name: "Plan Pro / Investigador (Bilingüe + Plantillas 300 DPI)",
+        plan3Name: "Plan Premium (+ 1 h de asesoría 1 a 1)",
+        sec4Title: "Origen (opcional)",
+        lblSource: "¿Cómo te enteraste del curso?",
+        optSrc0: "Selecciona una opción...",
+        optSrc4: "Recomendación",
+        btnSubmit: "Enviar preinscripción",
+        btnSubmitting: "Enviando...",
+        confirmTitle: "¡Preinscripción recibida con éxito!",
+        confirmText: "Hemos registrado tus datos correctamente. Te notificaremos a tu correo electrónico en cuanto se complete el cupo mínimo de 10 estudiantes para el inicio a mediados de enero de 2027.",
+        confirmMailBtn: "Escribir directamente por correo",
+        confirmAnotherBtn: "Registrar otra persona",
+        footerText: "¿Dudas o consultas académicas? Escribe a",
+        errConfig: "El formulario aún no está conectado a Google Sheets. Por favor escribe directamente a sbolivaravila16@gmail.com.",
+        errNetwork: "Ocurrió un error al enviar el formulario. Por favor intenta de nuevo o escribe a sbolivaravila16@gmail.com."
+      },
+      en: {
+        brandTitle: "Cloud Molecular Docking",
+        heroBadge: "Starts: Mid-January 2027 • Minimum cohort: 10 students",
+        heroTitle: "Modern Cloud Molecular Docking: Classical to AI (Google Colab)",
+        heroSubtitle: "7 recorded lessons (30 min each) + Bilingual notebooks (ES/EN) + Publication-ready templates.",
+        heroCtaForm: "Go to pre-registration form ↓",
+        heroCtaMail: "Quick email contact",
+        toolsTitle: "Instructor Tools / Explore My Work",
+        toolsSubtitle: "Browse my open-source GitHub repositories to see the practical, reproducible approach of the course.",
+        toolGithubDesc: "Main profile featuring bioinformatics and computational chemistry projects.",
+        toolProtnexusDesc: "Automated protein target preparation and analysis.",
+        toolSuiteDesc: "Multi-engine docking workflow ready to run in Google Colab.",
+        toolBindviewDesc: "Batch protein-ligand interaction analysis.",
+        formTitle: "Pre-registration Form",
+        formSubtitle: "Fill out your details to reserve your spot. No payment is required until the minimum cohort is confirmed.",
+        sec1Title: "Personal Information",
+        lblFullName: "Full name",
+        phFullName: "e.g. Jane Doe",
+        lblEmail: "Email address",
+        phEmail: "name@email.com",
+        lblWhatsapp: "WhatsApp / Telegram (with country code, optional)",
+        phWhatsapp: "+1 555 123 4567",
+        lblLocation: "Country and city",
+        phLocation: "e.g. Mexico, Mexico City",
+        sec2Title: "Academic Profile & Needs",
+        lblInstitution: "Institution / University / Company (optional)",
+        phInstitution: "e.g. National University",
+        lblAcademicLevel: "Current academic level",
+        optLevel1: "Undergraduate student",
+        optLevel2: "Master's student",
+        optLevel3: "PhD student",
+        optLevel4: "Researcher / Faculty",
+        optLevel5: "Industry professional",
+        optLevel6: "Self-taught / Other",
+        lblExperience: "Previous experience in molecular docking",
+        optExp1: "None / Beginner",
+        optExp2: "Basic (AutoDock Vina or similar)",
+        optExp3: "Intermediate",
+        optExp4: "Advanced",
+        lblNeeds: "What specific system or topic are you interested in?",
+        phNeeds: "e.g. Working on an enzyme for my thesis, want to learn GNINA/Uni-Dock on GPU, protein-protein docking, etc.",
+        sec3Title: "Course Preferences",
+        lblMaterialLang: "Preferred language for materials",
+        optMatEs: "Spanish",
+        optMatEn: "English",
+        optMatBoth: "Both (ES + EN)",
+        lblPayment: "Preferred payment method",
+        optPay1: "Nequi / Daviplata / PSE (Colombia)",
+        optPay2: "PayPal",
+        optPay3: "Other / To be confirmed",
+        lblPlan: "Plan of interest",
+        plan1Name: "Basic Plan (Self-paced)",
+        plan2Name: "Pro / Researcher Plan (Bilingual + 300 DPI Templates)",
+        plan3Name: "Premium Plan (+ 1 hr 1-on-1 mentoring)",
+        sec4Title: "Source (optional)",
+        lblSource: "How did you hear about this course?",
+        optSrc0: "Select an option...",
+        optSrc4: "Referral",
+        btnSubmit: "Submit pre-registration",
+        btnSubmitting: "Submitting...",
+        confirmTitle: "Pre-registration received!",
+        confirmText: "Your information has been recorded. We will notify you by email as soon as the minimum cohort of 10 students is reached for the mid-January 2027 start.",
+        confirmMailBtn: "Email the instructor directly",
+        confirmAnotherBtn: "Register another person",
+        footerText: "Questions or academic inquiries? Write to",
+        errConfig: "The form is not connected to Google Sheets yet. Please email sbolivaravila16@gmail.com directly.",
+        errNetwork: "An error occurred while submitting. Please try again or email sbolivaravila16@gmail.com."
+      }
+    };
+
+    let currentLang = "es";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) {
+          el.setAttribute("placeholder", dict[key]);
+        }
+      });
+    }
+
+    const form = document.getElementById("registration-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const errorBanner = document.getElementById("error-banner");
+    const formWrapper = document.getElementById("form-wrapper");
+    const confirmationBox = document.getElementById("confirmation-box");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBanner.style.display = "none";
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "AQUI_PEGA_TU_URL_DE_APPS_SCRIPT") {
+        errorBanner.textContent = translations[currentLang].errConfig;
+        errorBanner.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = translations[currentLang].btnSubmitting;
+
+      const formData = new FormData(form);
+      const payload = {
+        lang: currentLang.toUpperCase(),
+        fullName: formData.get("fullName"),
+        email: formData.get("email"),
+        whatsapp: formData.get("whatsapp"),
+        location: formData.get("location"),
+        institution: formData.get("institution"),
+        academicLevel: formData.get("academicLevel"),
+        experience: formData.get("experience"),
+        needs: formData.get("needs"),
+        materialLang: formData.get("materialLang"),
+        plan: formData.get("plan"),
+        paymentMethod: formData.get("paymentMethod"),
+        source: formData.get("source")
+      };
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        formWrapper.style.display = "none";
+        confirmationBox.style.display = "block";
+        confirmationBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (err) {
+        errorBanner.textContent = translations[currentLang].errNetwork;
+        errorBanner.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = translations[currentLang].btnSubmit;
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      confirmationBox.style.display = "none";
+      formWrapper.style.display = "block";
+    }
+  </script>
+</body>
+</html>
